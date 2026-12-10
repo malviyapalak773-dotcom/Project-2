@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Interactive To-Do List web application with DOM state rendering, task filters, and localStorage persistence."
+  >
+  <title>Interactive To-Do List | LocalStorage Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <p class="app-eyebrow">Project 02 &middot; Task Manager</p>
+      <h1>Interactive To-Do List</h1>
+      <p class="app-subtitle">
+        Add, complete, filter, and organize your tasks &mdash; saved automatically in your browser.
+      </p>
+    </header>
+
+    <main class="todo-card" aria-label="To-do list workspace">
+      <form id="task-form" class="task-form" novalidate>
+        <label for="task-input" class="sr-only">New task description</label>
+        <input
+          id="task-input"
+          class="task-input"
+          type="text"
+          name="task"
+          placeholder="Add a new task (e.g., Review JavaScript notes)..."
+          maxlength="140"
+          autocomplete="off"
+        >
+        <button type="submit" class="add-btn">Add Task</button>
+      </form>
+      <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+
+      <section class="toolbar" aria-label="Task controls and filters">
+        <p id="task-count" class="task-count" aria-live="polite">0 tasks left</p>
+
+        <div id="filter-group" class="filter-group" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+            All
+          </button>
+          <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">
+            Active
+          </button>
+          <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">
+            Done
+          </button>
+        </div>
+
+        <button type="button" id="clear-completed" class="clear-btn" disabled>
+          Clear completed
+        </button>
+      </section>
+
+      <p id="empty-state" class="empty-state" hidden></p>
+
+      <ul id="task-list" class="task-list" aria-label="Task list"></ul>
+    </main>
+
+    <footer class="app-footer">
+      <p>Tasks persist across page reloads via <code>localStorage</code>.</p>
+    </footer>
+  </div>
+</body>
+</html>
